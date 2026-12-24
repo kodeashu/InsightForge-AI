@@ -21,7 +21,9 @@ from backend.app.api.routes_auth import router as auth_router
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     init_db()
-    await run_in_threadpool(document_service.ensure_sample_documents_indexed)
+    import os
+    if os.environ.get("SKIP_SAMPLE_INDEX", "").lower() not in ("1", "true", "yes"):
+        await run_in_threadpool(document_service.ensure_sample_documents_indexed)
     yield
 
 
@@ -48,7 +50,7 @@ cors_origins = [
 app.add_middleware(
     CORSMiddleware,
     allow_origins=cors_origins,
-    allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$|^https://.*\.vercel\.app$|^https://.*\.onrender\.com$|^https://.*\.up\.railway\.app$",
+    allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$|^https://.*\.vercel\.app$|^https://.*\.onrender\.com$|^https://.*\.up\.railway\.app$|^https://.*\.pages\.dev$",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
