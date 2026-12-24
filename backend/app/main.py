@@ -50,7 +50,7 @@ cors_origins = [
 app.add_middleware(
     CORSMiddleware,
     allow_origins=cors_origins,
-    allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$|^https://.*\.vercel\.app$|^https://.*\.onrender\.com$|^https://.*\.up\.railway\.app$|^https://.*\.pages\.dev$",
+    allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$|^https://.*\.vercel\.app$|^https://.*\.onrender\.com$|^https://.*\.up\.railway\.app$|^https://.*\.pages\.dev$|^https://.*\.hf\.space$",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

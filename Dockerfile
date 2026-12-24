@@ -24,12 +24,13 @@ COPY . .
 
 # Environment configuration
 ENV PYTHONUNBUFFERED=1 \
-    PORT=8000 \
-    OMP_NUM_THREADS=1 \
-    MKL_NUM_THREADS=1 \
+    PORT=7860 \
+    SKIP_SAMPLE_INDEX=true \
+    OMP_NUM_THREADS=2 \
+    MKL_NUM_THREADS=2 \
     TOKENIZERS_PARALLELISM=false \
     DISABLE_CROSS_ENCODER=true
 
-EXPOSE 8000
+EXPOSE 7860
 
 CMD ["python", "start_render.py"]
